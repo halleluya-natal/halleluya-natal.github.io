@@ -11,6 +11,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/theme.css">
+<style>
+  /* Destaque de sorteios na página inicial */
+  .home-giveaway { background: linear-gradient(120deg,#101014,#244c7c); color:#fff; padding:clamp(32px,6vw,72px) 20px; text-align:center; }
+  .home-giveaway-inner { max-width:960px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:18px; }
+  .home-giveaway-inner > * { margin:0; }
+  .home-giveaway .eyebrow { color:#ffb347; }
+  .home-giveaway-icon { width:44px; height:44px; color:#ffb347; }
+  .home-giveaway h2 { font-family:var(--display,'Barlow Condensed',sans-serif); font-size:clamp(36px,6vw,72px); line-height:1; font-weight:900; max-width:850px; }
+  .home-giveaway h2 span { color:#ffb347; }
+  .home-giveaway-date { color:#ffb347; font-weight:800; font-size:14px; letter-spacing:1px; }
+  .home-giveaway-artists { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; width:100%; }
+  .home-giveaway-artist { background:#ffffff12; border:1px solid #ffffff30; padding:22px 12px; display:flex; flex-direction:column; justify-content:center; gap:8px; min-width:0; }
+  .home-giveaway-artist span { color:#ffb347; font-size:11px; font-weight:800; letter-spacing:1px; }
+  .home-giveaway-artist h3 { margin:0; font-family:var(--display,'Barlow Condensed',sans-serif); font-size:clamp(28px,4vw,44px); line-height:1.05; font-weight:900; }
+  .home-giveaway-copy { font-size:14px; max-width:650px; }
+  .home-giveaway .home-giveaway-button { display:inline-flex; justify-content:center; align-items:center; width:100%; max-width:420px; min-height:60px; padding:16px; margin:0; background:#ffb347; color:#101014; font-size:15px; text-decoration:none; box-shadow:none; }
+  .home-giveaway .home-giveaway-button:hover { background:#ffd08a; }
+  .home-giveaway-link { color:#fff; font-size:13px; font-weight:800; text-decoration:underline; text-underline-offset:4px; }
+  .home-giveaway-note { color:#d5e1f1; font-size:12px; }
+  @media(max-width:600px) { .home-giveaway { padding:32px 16px; } .home-giveaway-inner { gap:14px; } .home-giveaway-artists { grid-template-columns:minmax(0,1fr); gap:10px; } .home-giveaway-artist { padding:16px 12px; } .home-giveaway .eyebrow { letter-spacing:1.5px; } }
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -47,6 +68,23 @@
       </div>
     </div>
     <small class="pending-note" style="text-align: left; padding-top: 5px;">Inscrição gratuita</small>
+  </div>
+</section>
+<!-- DESTAQUE DOS SORTEIOS — editar conforme a programação -->
+<section class="home-giveaway" aria-labelledby="home-giveaway-title">
+  <div class="home-giveaway-inner">
+    <p class="eyebrow">VIVA UMA EXPERIÊNCIA EXCLUSIVA</p>
+    <svg class="home-giveaway-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
+    <h2 id="home-giveaway-title">FAÇA SEU CADASTRO E <span>CONCORRA A FOTOS COM OS ARTISTAS!</span></h2>
+    <p class="home-giveaway-date">NESTE SÁBADO, 5 DE DEZEMBRO</p>
+    <div class="home-giveaway-artists">
+      <article class="home-giveaway-artist"><span>1º SORTEIO</span><h3>ANA CLARA E ÍTALO POETA</h3></article>
+      <article class="home-giveaway-artist"><span>2º SORTEIO</span><h3>GUILHERME DE SÁ</h3></article>
+    </div>
+    <p class="home-giveaway-copy">Realize seu cadastro dentro do prazo e participe dos sorteios!</p>
+    <a class="button home-giveaway-button" href="https://ee.kobotoolbox.org/x/sWnKYKzR" target="_blank" rel="noopener noreferrer">FAZER MEU CADASTRO ↗</a>
+    <a class="home-giveaway-link" href="sorteios.html">CONFIRA OS HORÁRIOS E RESULTADOS DOS SORTEIOS →</a>
+    <p class="home-giveaway-note">Já realizou seu cadastro? Não é necessário cadastrar-se novamente.</p>
   </div>
 </section>
 <section class="intro-band"><p>NÃO DEIXE A GRAÇA DESSA EXPERIÊNCIA PASSAR!</p></section>
