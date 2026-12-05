@@ -11,6 +11,30 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/theme.css">
+<style>
+.giveaway-hero{min-height:300px;padding:55px clamp(18px,10vw,150px)}
+.giveaway-hero h1{font-size:clamp(48px,9vw,105px);line-height:.92;margin-bottom:20px}
+.giveaway-hero>p:last-child{margin-bottom:0}
+.giveaway-section{width:100%;max-width:1250px;margin:0 auto;padding:48px clamp(16px,5vw,64px)}
+.giveaway-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+.giveaway-card{display:flex;flex-direction:column;gap:20px;width:100%;min-width:0;margin:0;background:#fff;color:#111114;box-shadow:0 8px 25px #17171712;border-top:5px solid #3169b5;padding:clamp(20px,4vw,36px)}
+.giveaway-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:0}
+.giveaway-section .giveaway-head h2{font-family:var(--display);font-size:clamp(32px,5vw,48px);font-weight:900;line-height:1;margin:0}
+.giveaway-status{display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;letter-spacing:.6px;line-height:1.4;padding:8px 12px;background:#e3f3e9;color:#21633e}
+.giveaway-prize{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;width:100%;min-width:0;margin:0;background:linear-gradient(120deg,#101014,#244c7c);color:white;text-align:center;padding:clamp(24px,4vw,40px) clamp(16px,3vw,32px)}
+.giveaway-prize svg{display:block;flex-shrink:0;width:48px;height:48px;color:#ffb347}
+.giveaway-prize h3{font-family:var(--display);font-size:clamp(30px,5vw,54px);font-weight:900;line-height:1.05;overflow-wrap:break-word;margin:0;color:white}
+.giveaway-winner{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;margin:0;padding:clamp(22px,4vw,36px) 16px;text-align:center;background:#eef5fb;border:2px solid #3169b5}
+.giveaway-winner p{margin:0}.giveaway-winner .eyebrow{color:#244c7c}.giveaway-winner strong{font-family:var(--display);font-size:clamp(32px,6vw,60px);line-height:1.1;color:#244c7c;overflow-wrap:anywhere;max-width:100%}
+.giveaway-draw{display:flex;flex-direction:column;gap:16px;min-width:0}.giveaway-draw+.giveaway-draw{border-top:2px solid #dce3ed;padding-top:28px;margin-top:8px}
+.giveaway-draw-title{font-family:var(--display);font-size:30px;line-height:1.1;margin:0;color:#244c7c}
+.giveaway-copy{text-align:center;max-width:740px;margin:0 auto;font-size:14px}
+.giveaway-times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+.giveaway-time{background:#f0f3f8;text-align:center;padding:18px 8px}.giveaway-time span{display:block;font-size:12px;font-weight:700}.giveaway-time strong{display:block;font-family:var(--display);font-size:clamp(36px,7vw,58px);line-height:1.1;color:#244c7c}
+.giveaway-cta{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;margin:0}.giveaway-cta .button{width:100%;max-width:420px;min-height:60px;margin:0 auto;font-size:16px;text-align:center;white-space:normal}.giveaway-note{font-size:12px;color:#555;margin:0}
+.giveaway-pending{grid-column:1/-1;width:100%;min-height:200px;justify-content:center;align-items:center;gap:16px;border-top-color:#aaa7a2;text-align:center}.giveaway-pending .giveaway-head{justify-content:center}.giveaway-pending .giveaway-status{background:#efefef;color:#555}.giveaway-pending p{font-size:14px;color:#555;margin:0}
+@media(max-width:600px){.giveaway-hero{min-height:0;padding:42px 18px;text-align:center;align-items:center}.giveaway-hero h1{font-size:clamp(44px,12vw,68px);letter-spacing:-1px}.giveaway-section{padding:24px 14px 36px}.giveaway-grid{gap:24px}.giveaway-card{padding:16px;gap:16px}.giveaway-head{gap:8px}.giveaway-section .giveaway-head h2{font-size:34px}.giveaway-status{font-size:9px;padding:7px 9px}.giveaway-prize{padding:26px 14px;gap:12px}.giveaway-prize h3{font-size:clamp(28px,8vw,40px)}.giveaway-prize svg{width:40px;height:40px}.giveaway-draw+.giveaway-draw{padding-top:20px}.giveaway-pending{min-height:170px}.giveaway-cta .button{font-size:14px}}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -21,24 +45,39 @@
   <nav class="main-nav" aria-label="Navegação principal">
     <a href="index.html">Início</a>
     <a href="queromais.html">Quero Mais</a>
-    <a href="sorteios.html">Sorteios</a>
+    <a href="sorteios.html" class="active" aria-current="page">Sorteios</a>
     <a href="conquista.html">Conquistas</a>
   </nav>
 </header>
 <main>
-<section class="page-hero page-hero-purple">
-  <p class="eyebrow">INFORMAÇÕES OFICIAIS</p>
-  <h1>SORTEIOS<br><span>HALLELUYA</span></h1>
-  <p>Esta página será atualizada quando a organização disponibilizar informações confirmadas.</p>
+<section class="page-hero page-hero-purple giveaway-hero"><p class="eyebrow">VIVA UMA EXPERIÊNCIA INESQUECÍVEL</p><h1>SORTEIOS<br><span>HALLELUYA</span></h1><p>Confira os sorteios dos três dias do Festival Halleluya e acompanhe os resultados!</p></section>
+<section class="content-section giveaway-section" aria-label="Sorteios por dia"><div class="giveaway-grid">
+<article class="giveaway-card"><div class="giveaway-head"><h2>SEXTA-FEIRA</h2><span class="giveaway-status">SORTEIOS REALIZADOS</span></div>
+<div class="giveaway-prize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg><h3>UMA FOTO COM A COLO DE DEUS!</h3></div>
+<div class="giveaway-prize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18l-2 11H5L3 10ZM7 10l5-7 5 7M9 14v3m6-3v3"/></svg><h3>KIT DA SANTA CLARA</h3></div>
+<div class="giveaway-winner"><p class="eyebrow eyebrow-dark">PARABÉNS!</p><strong id="winner-friday">Giselda</strong><p>Vencedora dos prêmios de sexta!</p></div></article>
+<article class="giveaway-card"><div class="giveaway-head"><h2>SÁBADO</h2></div>
+<section class="giveaway-draw" aria-labelledby="sorteio-sabado-1">
+<div class="giveaway-head"><h3 class="giveaway-draw-title" id="sorteio-sabado-1">1º SORTEIO</h3><span class="giveaway-status">INSCRIÇÕES ABERTAS</span></div>
+<div class="giveaway-prize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg><h3>UMA FOTO COM ANA CLARA E ÍTALO POETA!</h3></div>
+<div class="giveaway-prize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18l-2 11H5L3 10ZM7 10l5-7 5 7M9 14v3m6-3v3"/></svg><h3>CESTA DA SANTA CLARA</h3></div>
+<p class="giveaway-copy">Todos que realizarem o cadastro dentro do prazo estarão participando deste sorteio.</p>
+<!-- EDITAR HORÁRIOS DO 1º SORTEIO DE SÁBADO -->
+<div class="giveaway-times"><div class="giveaway-time"><span>Cadastro até</span><strong id="cadastro-sabado-1">22h00</strong></div><div class="giveaway-time"><span>Sorteio até</span><strong id="horario-sabado-1">22h30</strong></div></div>
+<div class="giveaway-cta"><a class="button button-primary" href="index.html">FAÇA SEU CADASTRO ↗</a><p class="giveaway-note">Já realizou seu cadastro? Não é necessário cadastrar-se novamente.</p></div>
 </section>
-<section class="content-section empty-state-section">
-  <div class="empty-state">
-    <span class="empty-mark" aria-hidden="true">✦</span>
-    <h2>Informações sobre os sorteios em breve.</h2>
-    <p>Prêmios, ganhadores, datas, regras e condições de participação serão publicados somente após confirmação oficial.</p>
-  </div>
+<section class="giveaway-draw" aria-labelledby="sorteio-sabado-2">
+<div class="giveaway-head"><h3 class="giveaway-draw-title" id="sorteio-sabado-2">2º SORTEIO</h3><span class="giveaway-status">INSCRIÇÕES ABERTAS</span></div>
+<div class="giveaway-prize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg><h3>UMA FOTO COM GUILHERME DE SÁ!</h3></div>
+<div class="giveaway-prize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18l-2 11H5L3 10ZM7 10l5-7 5 7M9 14v3m6-3v3"/></svg><h3>KIT DA SANTA CLARA</h3></div>
+<p class="giveaway-copy">Todos que realizarem o cadastro dentro do prazo estarão participando deste sorteio.</p>
+<!-- EDITAR HORÁRIOS DO 2º SORTEIO DE SÁBADO -->
+<div class="giveaway-times"><div class="giveaway-time"><span>Cadastro até</span><strong id="cadastro-sabado-2">23h30</strong></div><div class="giveaway-time"><span>Sorteio até</span><strong id="horario-sabado-2">00h00</strong></div></div>
+<div class="giveaway-cta"><a class="button button-primary" href="index.html">FAÇA SEU CADASTRO ↗</a><p class="giveaway-note">Já realizou seu cadastro? Não é necessário cadastrar-se novamente.</p></div>
 </section>
-</main>
+</article>
+<article class="giveaway-card giveaway-pending"><div class="giveaway-head"><h2>DOMINGO</h2><span class="giveaway-status">EM BREVE</span></div><p>Aguarde informações sobre o sorteio de domingo.</p></article>
+</div></section></main>
 <footer class="site-footer">
   <div class="footer-top">
     <a href="index.html" aria-label="Halleluya Natal - início">
